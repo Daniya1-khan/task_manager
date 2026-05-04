@@ -6,7 +6,7 @@ use App\Http\Controllers\TaskController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return auth()->check() ? redirect('/tasks') : view('welcome');
+    return redirect('/dashboard');
 });
 
 Route::get('/dashboard', [DashboardController::class, 'index'])
