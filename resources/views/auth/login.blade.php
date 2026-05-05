@@ -44,4 +44,13 @@
             </x-primary-button>
         </div>
     </form>
+
+    <div class="mt-6 pt-6 border-t border-gray-100 dark:border-gray-700 text-center">
+        <p class="text-sm text-gray-600 dark:text-gray-400">
+            {{ __("Don't have an account?") }}
+            <a class="underline text-indigo-600 dark:text-indigo-400 hover:text-indigo-900 dark:hover:text-indigo-300 font-bold ml-1" href="{{ route('register') }}">
+                {{ __('Sign Up') }}
+            </a>
+        </p>
+    </div>
 </x-guest-layout>
