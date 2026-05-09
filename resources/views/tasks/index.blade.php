@@ -26,11 +26,19 @@
                             <option value="done" {{ request('status') === 'done' ? 'selected' : '' }}>Done</option>
                         </select>
                     </div>
+                    <div class="w-full md:w-48">
+                        <select name="project_id" class="w-full border-gray-300 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300 focus:border-indigo-500 dark:focus:border-indigo-600 focus:ring-indigo-500 dark:focus:ring-indigo-600 rounded-md shadow-sm">
+                            <option value="">All Projects</option>
+                            @foreach($projects as $project)
+                                <option value="{{ $project->id }}" {{ request('project_id') == $project->id ? 'selected' : '' }}>{{ $project->name }}</option>
+                            @endforeach
+                        </select>
+                    </div>
                     <div class="flex gap-2">
                         <button type="submit" class="inline-flex items-center px-4 py-2 bg-gray-800 dark:bg-gray-200 border border-transparent rounded-md font-semibold text-xs text-white dark:text-gray-800 uppercase tracking-widest hover:bg-gray-700 dark:hover:bg-white focus:bg-gray-700 dark:focus:bg-white active:bg-gray-900 dark:active:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800 transition ease-in-out duration-150">
                             Filter
                         </button>
-                        @if(request()->anyFilled(['search', 'status']))
+                        @if(request()->anyFilled(['search', 'status', 'project_id']))
                             <a href="{{ route('tasks.index') }}" class="inline-flex items-center px-4 py-2 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-500 rounded-md font-semibold text-xs text-gray-700 dark:text-gray-300 uppercase tracking-widest shadow-sm hover:bg-gray-50 dark:hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800 transition ease-in-out duration-150">
                                 Clear
                             </a>
@@ -50,6 +58,7 @@
                                 </span>
                             </div>
                             <div class="text-sm text-gray-600 dark:text-gray-400 space-y-1">
+                                <p>Project: <span class="font-semibold text-indigo-600 dark:text-indigo-400">{{ $task->project->name ?? 'None' }}</span></p>
                                 <p>Assigned to: <span class="font-semibold">{{ $task->user->name ?? 'Unassigned' }}</span></p>
                                 @if($task->due_date)
                                     <p>Due: <span class="font-semibold {{ $task->due_date < now() && $task->status != 'done' ? 'text-red-500' : '' }}">{{ date('M d, Y', strtotime($task->due_date)) }}</span></p>
@@ -91,7 +100,7 @@
                 <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg">
                     <div class="p-6 text-gray-900 dark:text-gray-100 text-center">
                         <p class="text-gray-500 dark:text-gray-400">
-                            {{ request()->anyFilled(['search', 'status']) ? 'No tasks match your search criteria.' : 'No tasks found. Create one to get started!' }}
+                            {{ request()->anyFilled(['search', 'status', 'project_id']) ? 'No tasks match your search criteria.' : 'No tasks found. Create one to get started!' }}
                         </p>
                     </div>
                 </div>

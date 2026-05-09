@@ -9,10 +9,16 @@ class Task extends Model
 {
     protected $fillable = [
         'title',
+        'project_id',
         'assigned_to',
         'status',
         'due_date',
     ];
+
+    public function project()
+    {
+        return $this->belongsTo(Project::class);
+    }
 
     public function user()
     {

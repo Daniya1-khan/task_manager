@@ -24,6 +24,17 @@
                             <input id="due_date" class="block mt-1 w-full border-gray-300 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300 focus:border-indigo-500 dark:focus:border-indigo-600 focus:ring-indigo-500 dark:focus:ring-indigo-600 rounded-md shadow-sm" type="date" name="due_date" />
                         </div>
 
+                        <!-- Project Selection -->
+                        <div class="mb-4">
+                            <label for="project_id" class="block font-medium text-sm text-gray-700 dark:text-gray-300">Project</label>
+                            <select id="project_id" name="project_id" class="block mt-1 w-full border-gray-300 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300 focus:border-indigo-500 dark:focus:border-indigo-600 focus:ring-indigo-500 dark:focus:ring-indigo-600 rounded-md shadow-sm" required>
+                                <option value="" disabled selected>Select a project</option>
+                                @foreach($projects as $project)
+                                    <option value="{{ $project->id }}">{{ $project->name }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+
                         <!-- Assign User -->
                         <div class="mb-6">
                             <label for="assigned_to" class="block font-medium text-sm text-gray-700 dark:text-gray-300">Assign To</label>
